@@ -1,0 +1,16 @@
+# Keep line endings deterministic across Windows / WSL / Linux.
+* text=auto
+
+# Shell and Python sources must stay LF; CRLF breaks bash under WSL/Linux.
+*.sh       text eol=lf
+*.py       text eol=lf
+*.md       text eol=lf
+*.tsv      text eol=lf
+*.txt      text eol=lf
+*.fasta    text eol=lf
+*.treefile text eol=lf
+
+# Never transform binary payloads.
+*.xlsx binary
+*.pdf  binary
+*.npz  binary
