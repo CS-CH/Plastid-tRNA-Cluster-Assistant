@@ -4,7 +4,7 @@ This repository provides a set of general-purpose scripts for analyzing plastid 
 
 ## Repository layout
 
-- `analysis/01_phylop_introns/` with `data/intron_conservation/` — conservation analysis of **introns** (Section 2). `data/intron_conservation/` holds the concatenated alignment, the maximum-likelihood tree and the per-column region labels that this analysis reads; it contains no intergenic-region data.
+- `analysis/01_phylop_introns/` with `data/intron_conservation/` — conservation analysis of introns (Section 2). data/intron_conservation/ holds the concatenated alignment, the maximum-likelihood tree and the per-column region labels that this analysis reads.
 - `analysis/02_intergenic_3pairs/` with `data/intergenic/` — intergenic-region analysis of the three tRNA pairs (Section 3).
 - `data/example_results/` — outputs of the example runs described under Demo data.
 
@@ -25,7 +25,7 @@ Once exon connectivity and intergenic regions are confirmed, `tRNA_Matrix_Genera
 
 ## 2. Conservation analysis of intron-containing tRNAs
 
-The inputs for this section are in `data/intron_conservation/`: a concatenated alignment of the six analysed tRNA loci, the matching maximum-likelihood tree and a per-column label marking each column as flank, exon or intron. Only the introns of the four intron-containing tRNAs, trnG-UCC, trnL-UAA, trnI-GAU and trnA-UGC, are interpreted.
+The inputs for this section are in `data/intron_conservation/`: a concatenated alignment of the six loci listed above, the matching maximum-likelihood tree and a per-column label marking each column as flank, exon or intron. Only the introns of the four intron-containing tRNAs, trnG-UCC, trnL-UAA, trnI-GAU and trnA-UGC, are interpreted.
 
 A single PHAST fit with all accessions failed numerically during phyloFit, with degenerate gamma-rate weights and matrix-exponential overflow. `make_species_subsets.py` therefore splits the accessions into six disjoint subsets and prunes the existing maximum-likelihood tree for each subset. `run_subset_phylop.sh` fits a REV model with four gamma categories and fixed branch lengths, then uses phyloP in LRT mode to calculate a conservation (CON) score for every alignment column.
 
